@@ -146,7 +146,7 @@ const vsixManifest = `<?xml version="1.0" encoding="utf-8"?>
 
 const files = [
   'package.json', 'README.md', 'CHANGELOG.md', 'LICENSE',
-  'src/euDataActRules.js', 'src/extension.js', 'media/icon.png', 'media/sidebar-icon.svg',
+  'src/euDataActRules.js', 'src/extension.js', 'media/icon.png', 'media/banner.png', 'media/sidebar-icon.svg',
 ];
 const entries = [
   { name: '[Content_Types].xml', data: contentTypesXml },

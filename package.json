@@ -2,7 +2,7 @@
   "name": "eu-data-act-switching-linter",
   "displayName": "EU Data Act 2027 Cloud-Switching & Egress Linter",
   "description": "Free local linter for OpenAPI, JSON, YAML & Terraform cloud-switching configs ahead of the Jan 12, 2027 EU Data Act egress-fee ban (Reg 2023/2854).",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
