@@ -12,7 +12,7 @@ Audit **OpenAPI, JSON, YAML, and Terraform** cloud-switching configurations ahea
 - **30-Day Solo Pass ($9 one-time, zero auto-renew)**: 1,000 live calls / 30 days + 1-click SARIF 2.1.0 & PR report export ([Get $9 Solo Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx)).
 - **90-Day Team Pass ($49 one-time, zero auto-renew)**: Up to 5 devs, 15,000 calls / 90 days shared across 5 Track B MCP gateways ([Get $49 Team Pass](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce)).
 - **Claim API Key**: [einvoice-api.tryouraitools.com/claim](https://einvoice-api.tryouraitools.com/claim)
-- **Browser Addendum Generator**: [tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/](https://tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/?utm_source=openvsx&utm_medium=readme&utm_campaign=eu_data_act_2027)
+- **Browser Addendum Generator**: [tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/](https://tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/?utm_source=github&utm_medium=readme&utm_campaign=eu_data_act_2027)
 
 ## What It Flags
 1. **`DA_ART29_EGRESS_FEE_PROHIBITED` (CRITICAL)**: Non-zero switching/egress/extraction fee (`Art. 25(1) / Art. 29`, prohibited from 2027-01-12).
