@@ -2,6 +2,9 @@
 
 ![EU Data Act 2027 Cloud-Switching & Egress Linter](media/banner.png)
 
+**[Install from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-data-act-switching-linter)** · Quick Open: `ext install flyinghippo.eu-data-act-switching-linter`
+
+
 Audit **OpenAPI, JSON, YAML, and Terraform** cloud-switching configurations ahead of the **January 12, 2027 EU Data Act switching & egress-fee ban** (Regulation (EU) 2023/2854, Chapter VI, Articles 25, 28, 29, 30).
 
 > Technical schema/config conformance preflight only; not legal advice or regulatory certification under Regulation (EU) 2023/2854.
