@@ -1,0 +1,98 @@
+{
+  "name": "eu-data-act-switching-linter",
+  "displayName": "EU Data Act 2027 Cloud-Switching & Egress Linter",
+  "description": "Free local linter for OpenAPI, JSON, YAML & Terraform cloud-switching configs ahead of the Jan 12, 2027 EU Data Act egress-fee ban (Reg 2023/2854).",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/eu-data-act-switching-linter.git"
+  },
+  "homepage": "https://tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/?utm_source=openvsx&utm_medium=ext&utm_campaign=eu_data_act_2027",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "eu data act",
+    "cloud switching",
+    "egress fees",
+    "openapi linter",
+    "terraform compliance",
+    "sarif",
+    "reg 2023 2854"
+  ],
+  "activationEvents": [
+    "onCommand:euDataActLinter.scanWorkspace",
+    "onCommand:euDataActLinter.verifyLiveGateway",
+    "onCommand:euDataActLinter.exportSarifReport",
+    "onCommand:euDataActLinter.activateKey",
+    "onCommand:euDataActLinter.openUpgrade",
+    "onCommand:euDataActLinter.copyExpenseNote",
+    "onView:euDataActLinterView",
+    "workspaceContains:**/*data-act*.json",
+    "workspaceContains:**/*switching*.json",
+    "workspaceContains:**/*switching*.yaml",
+    "workspaceContains:**/*switching*.yml",
+    "workspaceContains:**/openapi.json",
+    "workspaceContains:**/openapi.yaml",
+    "onLanguage:json",
+    "onLanguage:yaml",
+    "onLanguage:terraform"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test tests/euDataAct.test.mjs",
+    "package": "node scripts/build-vsix.mjs"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "eu-data-act-switching-linter",
+          "title": "EU Data Act Linter",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "eu-data-act-switching-linter": [
+        {
+          "id": "euDataActLinterView",
+          "name": "Cloud Switching & Egress Checks"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "euDataActLinter.scanWorkspace",
+        "title": "EU Data Act Linter: Scan Workspace (Free Local)"
+      },
+      {
+        "command": "euDataActLinter.verifyLiveGateway",
+        "title": "EU Data Act Linter: Run Hosted Preflight Check (2 free calls/day per IP)"
+      },
+      {
+        "command": "euDataActLinter.exportSarifReport",
+        "title": "EU Data Act Linter: Export SARIF 2.1.0 & PR Report ($9 Solo / $49 Team)"
+      },
+      {
+        "command": "euDataActLinter.activateKey",
+        "title": "EU Data Act Linter: Activate Pass Key or Creem Checkout ID"
+      },
+      {
+        "command": "euDataActLinter.openUpgrade",
+        "title": "EU Data Act Linter: Unlock $9 30d Solo Pass or $49 90d Team Pass"
+      },
+      {
+        "command": "euDataActLinter.copyExpenseNote",
+        "title": "EU Data Act Linter: Copy Manager Expense Note (PDF/VAT Receipt)"
+      }
+    ]
+  }
+}
