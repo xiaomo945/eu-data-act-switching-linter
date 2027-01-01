@@ -31,3 +31,7 @@ Audit **OpenAPI, JSON, YAML, and Terraform** cloud-switching configurations ahea
 npm test
 npm run package
 ```
+
+## Feedback & Reviews
+
+Found a real issue caught before CI or production? Please [leave a quick review on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-data-act-switching-linter&ssr=false#review-details) (or open a GitHub issue) so we can prioritize new checks.
