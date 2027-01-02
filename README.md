@@ -1,5 +1,7 @@
 # EU Data Act 2027 Cloud-Switching & Egress Linter
 
+> **Free Local Preflight** (files stay on disk) | **[Free Browser Score + $9 72h Web Pass](https://tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/?utm_source=github&utm_medium=readme_top&utm_campaign=eu_data_act_2027)** | **[$9 30d Hosted MCP Solo (1,000 calls)](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx)** · **[$49 90d Team Pass (5 devs, 15,000 calls)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce)** (one-time, zero auto-renew, shared across 5 Track B gateways; excludes `eu-trade-api.tryouraitools.com`) · **[Claim API Key](https://einvoice-api.tryouraitools.com/claim)**
+
 ![EU Data Act 2027 Cloud-Switching & Egress Linter](media/banner.png)
 
 **[Install from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-data-act-switching-linter)** · Quick Open: `ext install flyinghippo.eu-data-act-switching-linter`
@@ -16,7 +18,7 @@ Audit **OpenAPI, JSON, YAML, and Terraform** cloud-switching configurations ahea
 
 ## Free Local Scan vs Optional Hosted Plans
 - **Free Local Static Linter ($0)**: Unlimited local scans in VS Code, Cursor, Windsurf, VSCodium, and CI (`src/cli.js`).
-- **Free Hosted Sandbox (`2 free calls/day per IP`)**: Optional live preflight check via `https://einvoice-api.tryouraitools.com/mcp`. Registry/preflight calls share the IP allowance daily.
+- **Free Hosted Sandbox (`2 free calls/day per IP`)**: Optional live preflight check via [einvoice-api.tryouraitools.com/docs](https://einvoice-api.tryouraitools.com/docs) (`POST /mcp`). Registry/preflight calls share the IP allowance daily.
 - **30-Day Solo Pass ($9 one-time, zero auto-renew)**: 1,000 live calls / 30 days + 1-click SARIF 2.1.0 & PR report export ([Get $9 Solo Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx)).
 - **90-Day Team Pass ($49 one-time, zero auto-renew)**: Up to 5 devs, 15,000 calls / 90 days shared across 5 Track B MCP gateways ([Get $49 Team Pass](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce)).
 - **Claim API Key**: [einvoice-api.tryouraitools.com/claim](https://einvoice-api.tryouraitools.com/claim)

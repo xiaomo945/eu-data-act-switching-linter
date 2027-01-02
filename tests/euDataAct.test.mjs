@@ -79,7 +79,7 @@ test('builds SARIF 2.1.0, Markdown report, CLI summary, and enforces Track B & c
     assert.ok(fs.existsSync(cli.writtenSarif));
     const sarif = buildSarifReport(summarizeAudit(['cloud-switching.json'], cli.audit.findings));
     assert.equal(sarif.version, '2.1.0');
-    assert.equal(sarif.runs[0].tool.driver.version, '1.0.1');
+    assert.equal(sarif.runs[0].tool.driver.version, '1.0.2');
     assert.ok(buildMarkdownReport(cli.audit).includes(TECHNICAL_DISCLAIMER));
     assert.equal(extractCheckoutId('ch_demo_123456'), 'ch_demo_123456');
     assert.equal(formatAllowance('team_pass_90d', 15000), '15,000 calls / 90 days');

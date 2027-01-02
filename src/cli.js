@@ -46,6 +46,7 @@ function runCli({ dir = '.', sarif = '', failOnCritical = false, stepSummaryPath
   if (stepSummaryPath) fs.appendFileSync(stepSummaryPath, md + '\n', 'utf8');
   console.log(`EU Data Act 2027 Linter: ${audit.scannedFiles.length} file(s) | ${audit.metrics.criticalCount} CRIT / ${audit.metrics.highCount} HIGH / ${audit.metrics.warnCount} WARN`);
   console.log(`${TECHNICAL_DISCLAIMER} | Solo: ${CREEM_SOLO_PASS_9_URL} | Team: ${CREEM_TEAM_PASS_49_URL} | Claim: ${KEY_CLAIM_URL}`);
+  process.stderr.write(`Next: Free browser score ($9 72h web pass option) -> https://tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/ | Hosted MCP ($9 30d one-time, zero auto-renew) -> ${CREEM_SOLO_PASS_9_URL}\n`);
   return { ok: !(failOnCritical && audit.metrics.criticalCount > 0), audit, writtenSarif, md };
 }
 

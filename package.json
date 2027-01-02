@@ -1,15 +1,15 @@
 {
   "name": "eu-data-act-switching-linter",
-  "displayName": "EU Data Act 2027 Cloud-Switching & Egress Linter",
+  "displayName": "EU Data Act Switching & Egress Linter (2027)",
   "description": "Free local linter for OpenAPI, JSON, YAML & Terraform cloud-switching configs ahead of the Jan 12, 2027 EU Data Act egress-fee ban (Reg 2023/2854).",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/xiaomo945/eu-data-act-switching-linter.git"
   },
-  "homepage": "https://tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/?utm_source=openvsx&utm_medium=ext&utm_campaign=eu_data_act_2027",
+  "homepage": "https://tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/?utm_source=vscode_mkt&utm_medium=ext&utm_campaign=eu_data_act_2027",
   "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.85.0"

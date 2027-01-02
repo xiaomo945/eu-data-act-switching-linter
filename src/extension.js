@@ -22,6 +22,8 @@ const {
 } = require('./euDataActRules');
 
 const SECRET_KEY_ID = 'euDataActLinter.bearerKey';
+const WEB_TOOL_URL = 'https://tryouraitools.com/tools/eu-data-act-2027-cloud-switching-addendum-generator/?utm_source=vscode_mkt&utm_medium=ext&utm_campaign=eu_data_act_2027';
+let promptedUpgrade = false;
 
 async function claimKey(rawCheckoutId) {
   const checkoutId = extractCheckoutId(rawCheckoutId);
@@ -149,11 +151,18 @@ function activate(context) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand('euDataActLinter.scanWorkspace', async () => {
-      const { audit } = await runScan();
+      const { audit, key } = await runScan();
       const m = audit.metrics;
-      vscode.window.showInformationMessage(
-        `EU Data Act 2027 Linter: ${m.criticalCount} CRIT / ${m.highCount} HIGH / ${m.warnCount} WARN across ${audit.scannedFiles.length} file(s). ${TECHNICAL_DISCLAIMER}`,
-      );
+      const msg = `EU Data Act 2027 Linter: ${m.criticalCount} CRIT / ${m.highCount} HIGH / ${m.warnCount} WARN across ${audit.scannedFiles.length} file(s). ${TECHNICAL_DISCLAIMER}`;
+      if (!key && (m.criticalCount + m.highCount + m.warnCount) > 0 && !promptedUpgrade) {
+        promptedUpgrade = true;
+        const pick = await vscode.window.showInformationMessage(msg, 'Browser Free Score', 'Get $9 Solo (30d)', 'Get $49 Team (90d)');
+        if (pick === 'Browser Free Score') vscode.env.openExternal(vscode.Uri.parse(WEB_TOOL_URL));
+        else if (pick === 'Get $9 Solo (30d)') vscode.env.openExternal(vscode.Uri.parse(CREEM_SOLO_PASS_9_URL));
+        else if (pick === 'Get $49 Team (90d)') vscode.env.openExternal(vscode.Uri.parse(CREEM_TEAM_PASS_49_URL));
+      } else {
+        vscode.window.showInformationMessage(msg);
+      }
     }),
     vscode.commands.registerCommand('euDataActLinter.copyExpenseNote', async () => {
       await vscode.env.clipboard.writeText(MANAGER_EXPENSE_NOTE);
@@ -205,11 +214,17 @@ function activate(context) {
           }),
         });
         if (res.status === 402 || res.status === 429) {
-          vscode.window.showWarningMessage(
+          const choice = await vscode.window.showWarningMessage(
             key
               ? 'Hosted request limited. Check your plan quota and reset time before retrying.'
-              : 'Free calls unavailable for this IP (2 free calls/day per IP). Continue locally or unlock $9 30d Solo / $49 90d Team Pass.',
+              : 'Free calls unavailable for this IP (2 free calls/day per IP). Continue locally or unlock $9 30d Solo / $49 90d Team Pass (zero auto-renew).',
+            'Get $9 Solo (30d)',
+            'Get $49 Team (90d)',
+            'Activate Key',
           );
+          if (choice === 'Get $9 Solo (30d)') vscode.env.openExternal(vscode.Uri.parse(CREEM_SOLO_PASS_9_URL));
+          else if (choice === 'Get $49 Team (90d)') vscode.env.openExternal(vscode.Uri.parse(CREEM_TEAM_PASS_49_URL));
+          else if (choice === 'Activate Key') await vscode.commands.executeCommand('euDataActLinter.activateKey');
           return;
         }
         const payload = await res.json().catch(() => null);
